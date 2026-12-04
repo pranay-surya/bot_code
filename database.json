@@ -1,0 +1,322 @@
+{
+    "leads": [
+        {
+            "id": "LD-0291F4",
+            "timestamp": "2026-12-04 11:06:02",
+            "full_name": "Pranay Suryawanshi",
+            "email": "suryawanshipranay@gmail.com",
+            "phone": "+919307531835",
+            "interest": "Business Workflow Automation Mastery",
+            "message": "Information",
+            "priority": "Standard",
+            "status": "Auto-Responded",
+            "automated_email": "Subject: Follow-up on Business Workflow Automation Mastery\n\nDear Pranay Suryawanshi,\n\nThank you for your interest in the Business Workflow Automation Mastery program at Codenixia. We appreciate you reaching out for more information.\n\nOur courses are designed to help professionals streamline operations and enhance efficiency through advanced automation techniques. To better assist you, could you please let us know if you would like to schedule a consultation or if you have specific questions about the curriculum or enrollment process?\n\nWe look forward to hearing from you.\n\nBest regards,\n\nCodenixia Operations Team"
+        },
+        {
+            "id": "LD-F02B3A",
+            "timestamp": "2026-12-04 11:04:39",
+            "full_name": "Pranay Suryawanshi",
+            "email": "suryawanshipranay33@gmail.com",
+            "phone": "+910000000000",
+            "interest": "AI & LLM Engineering Program",
+            "message": "Give informatipon",
+            "priority": "Standard",
+            "status": "Auto-Responded",
+            "automated_email": "Subject: Information regarding the AI & LLM Engineering Program\n\nDear Pranay,\n\nThank you for your interest in the AI & LLM Engineering Program at Codenixia. We appreciate you reaching out.\n\nTo provide you with the most relevant information, could you please share a bit more about your current technical background and specific career goals? This will help us tailor our response to your needs and guide you through the curriculum and enrollment process effectively.\n\nIn the meantime, you can explore our general course overview on our website. We look forward to hearing from you.\n\nBest regards,\n\nCodenixia Operations Team"
+        },
+        {
+            "id": "LD-2A10E0",
+            "timestamp": "2026-12-03 21:20:24",
+            "full_name": "Pranay Suryawanshi",
+            "email": "pranaysuryawanshi87@gmail.com",
+            "phone": "9307531835",
+            "interest": "AI & LLM Engineering Program",
+            "message": "Course suggestion",
+            "priority": "Standard",
+            "status": "Auto-Responded",
+            "automated_email": "Dear Pranay Suryawanshi,\n\nThank you for your interest in AI & LLM Engineering Program at Codenixia. We have logged your request and a representative will reach out to you at pranaysuryawanshi87@gmail.com.\n\nSincerely,\nCodenixia Automation System"
+        },
+        {
+            "id": "LD-8A2F1C",
+            "timestamp": "2025-02-18 14:32:10",
+            "full_name": "Aarav Sharma",
+            "email": "aarav.sharma@example.com",
+            "phone": "+91 98765 43210",
+            "interest": "AI & LLM Engineering Program",
+            "message": "I am a software engineer with 2 years of Python experience looking to transition into LLM application development.",
+            "priority": "High",
+            "status": "Auto-Responded",
+            "automated_email": "Dear Aarav Sharma,\n\nThank you for reaching out regarding the AI & LLM Engineering Program at Codenixia. With your background in Python, you are well-positioned for our curriculum covering LangChain, RAG architectures, and FastAPI deployment.\n\nOur admissions advisor will follow up with syllabus details shortly.\n\nBest regards,\nCodenixia Operations Team"
+        }
+    ],
+    "chat_logs": [
+        {
+            "id": "c1a9f4e2",
+            "session_id": "SES-K9X2A1",
+            "timestamp": "2025-02-18 14:30:05",
+            "user_message": "What is covered in the AI & LLM Engineering program?",
+            "ai_response": "The AI & LLM Engineering Program at Codenixia is a 12-week comprehensive course covering Prompt Engineering, RAG Architectures, Vector Databases, LangChain, FastAPI integrations, and LLM Deployment."
+        },
+        {
+            "id": "363198ef",
+            "session_id": "SES-XQ4W1D",
+            "timestamp": "2026-12-03 21:27:59",
+            "user_message": "What courses does Codenixia offer?",
+            "ai_response": "Codenixia offers two primary training programs:\n\n1. **AI & LLM Engineering Program**\n   - **Duration:** 12 Weeks\n   - **Focus:** Prompt Engineering, RAG Architectures, Vector Databases, LangChain, FastAPI, and LLM Deployment.\n   - **Target Audience:** Software developers and aspiring AI engineers.\n\n2. **Business Workflow Automation Mastery**\n   - **Duration:** 8 Weeks\n   - **Focus:** API Integrations, Automated Lead Pipelines, Python Scripting, Webhook Orchestration, and AI Agents.\n   - **Target Audience:** Operations professionals, analysts, and technical founders.\n\nAdditionally, Codenixia offers an **AI / LLM / Automation Internship Program**, which focuses on building real-world end-to-end AI assistants and automated business workflows. Selection for this program involves a practical assessment project followed by a technical review.\n\nIf you are interested in enrolling in either of the training programs or applying for the internship, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "10e0cacb",
+            "session_id": "SES-XQ4W1D",
+            "timestamp": "2026-12-03 21:28:14",
+            "user_message": "Tell me about the AI Internship program.",
+            "ai_response": "The **Codenixia AI / LLM / Automation Internship Program** is designed to provide hands-on experience in building real-world end-to-end AI assistants and automated business workflows.\n\n**Key Details:**\n\n*   **Focus:** Practical development of AI systems and workflow automation solutions.\n*   **Selection Process:**\n    1.  **Round 1:** Practical Assessment Project.\n    2.  **Technical Review:** Evaluation of the submitted project.\n\nIf you are interested in applying for this internship, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "7fc8c718",
+            "session_id": "SES-XQ4W1D",
+            "timestamp": "2026-12-03 21:28:29",
+            "user_message": "What enterprise automation services do you provide?",
+            "ai_response": "Codenixia provides the following enterprise automation services:\n\n1.  **Custom AI Chatbot Development**\n2.  **Automated Lead Qualification & CRM Integration**\n3.  **Internal Knowledge Base Retrieval Systems**\n\nIf you are interested in discussing these services for your organization, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "251f23ca",
+            "session_id": "SES-XQ4W1D",
+            "timestamp": "2026-12-03 21:29:54",
+            "user_message": "Give complete details for course 1 AI & LLM Engineering",
+            "ai_response": "Here are the complete details for the **AI & LLM Engineering Program**:\n\n*   **Duration:** 12 Weeks\n*   **Topics Covered:**\n    *   Prompt Engineering\n    *   RAG Architectures\n    *   Vector Databases\n    *   LangChain\n    *   FastAPI\n    *   LLM Deployment\n*   **Ideal For:** Software developers and aspiring AI engineers.\n\nIf you are interested in enrolling in this program, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "d31c6a2d",
+            "session_id": "SES-Y069U6",
+            "timestamp": "2026-12-04 11:01:47",
+            "user_message": "What courses does Codenixia offer?",
+            "ai_response": "Codenixia currently offers two primary training programs:\n\n1. **AI & LLM Engineering Program**\n   - **Duration:** 12 Weeks\n   - **Curriculum:** Prompt Engineering, RAG Architectures, Vector Databases, LangChain, FastAPI, and LLM Deployment.\n   - **Target Audience:** Software developers and aspiring AI engineers.\n\n2. **Business Workflow Automation Mastery**\n   - **Duration:** 8 Weeks\n   - **Curriculum:** API Integrations, Automated Lead Pipelines, Python Scripting, Webhook Orchestration, and AI Agents.\n   - **Target Audience:** Operations professionals, analysts, and technical founders.\n\nAdditionally, Codenixia offers an **AI / LLM / Automation Internship Program**, which focuses on building real-world end-to-end AI assistants and automated business workflows. Selection for this program involves a practical assessment project followed by a technical review.\n\nIf you are interested in enrolling in any of these programs or learning more about our enterprise services, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "57358e28",
+            "session_id": "SES-Y069U6",
+            "timestamp": "2026-12-04 11:02:07",
+            "user_message": "Tell me about the AI Internship program.",
+            "ai_response": "The Codenixia AI / LLM / Automation Internship Program is designed to provide hands-on experience in building real-world, end-to-end AI assistants and automated business workflows.\n\n**Selection Process:**\n1. **Round 1:** Practical Assessment Project.\n2. **Technical Review:** Evaluation of the submitted project.\n\n**Focus Areas:**\n- Development of end-to-end AI assistants.\n- Creation of automated business workflows.\n\nIf you are interested in applying for this internship, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "c0416551",
+            "session_id": "SES-Y069U6",
+            "timestamp": "2026-12-04 11:02:12",
+            "user_message": "What enterprise automation services do you provide?",
+            "ai_response": "Codenixia provides the following enterprise automation and AI services:\n\n1. **Custom AI Chatbot Development**\n2. **Automated Lead Qualification & CRM Integration**\n3. **Internal Knowledge Base Retrieval Systems**\n\nIf you are interested in discussing how these services can benefit your organization, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "4d70590c",
+            "session_id": "SES-Y069U6",
+            "timestamp": "2026-12-04 11:05:25",
+            "user_message": "What courses does Codenixia offer?",
+            "ai_response": "Codenixia offers two primary training programs:\n\n1. **AI & LLM Engineering Program**\n   - **Duration:** 12 Weeks\n   - **Topics:** Prompt Engineering, RAG Architectures, Vector Databases, LangChain, Fastapi, and LLM Deployment.\n   - **Ideal for:** Software engineers and aspiring AI engineers.\n\n2. **Business Workflow Automation Mastery**\n   - **Duration:** 8 Weeks\n   - **Topics:** API Integrations, Automated Lead Pipelines, Python Scripting, Webhook Orchestration, and AI Agents.\n   - **Ideal for:** Operations professionals, analysts, and technical founders.\n\nAdditionally, Codenixia offers an **AI / LLM / Automation Internship Program** focused on building real-world end-to-end AI assistants and automated business workflows.\n\nIf you are interested in enrolling in any of these programs, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "16746ff4",
+            "session_id": "SES-Y069U6",
+            "timestamp": "2026-12-04 11:05:29",
+            "user_message": "Tell me about the AI Internship program.",
+            "ai_response": "The Codenixia AI / LLM / Automation Internship Program focuses on building real-world, end-to-end AI assistants and automated business workflows.\n\n**Selection Process:**\n1. **Round 1:** Practical Assessment Project.\n2. **Technical Review:** Evaluation of the submitted project.\n\nIf you are interested in applying for this internship, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "a0c67970",
+            "session_id": "SES-Y069U6",
+            "timestamp": "2026-12-04 11:05:33",
+            "user_message": "What enterprise automation services do you provide?",
+            "ai_response": "Codenixia provides the following enterprise automation and AI services:\n\n1. **Custom AI Chatbot Development**\n2. **Automated Lead Qualification & CRM Integration**\n3. **Internal Knowledge Base Retrieval Systems**\n\nIf you are interested in discussing how these services can benefit your organization, please submit your details using the Lead Capture Form on the right side of the portal."
+        },
+        {
+            "id": "cc84e37b",
+            "session_id": "SES-E1L7AO",
+            "timestamp": "2026-12-04 11:20:18",
+            "user_message": "What courses does Codenixia offer?",
+            "ai_response": "Codenixia offers the following training programs:\n\n1. **AI & LLM Engineering Program**  \n   - **Duration:** 12\u202fweeks  \n   - **Core topics:** Prompt engineering, Retrieval\u2011Augmented Generation (RAG) architectures, vector databases, LangChain, FastAPI, and LLM deployment.  \n   - **Ideal for:** Software developers and aspiring AI engineers.\n\n2. **Business Workflow Automation Mastery**  \n   - **Duration:** 8\u202fweeks  \n   - **Core topics:** API integrations, automated lead pipelines, Python scripting, webhook orchestration, and AI agents.  \n   - **Ideal for:** Operations professionals, analysts, and technical founders.\n\n3. **Codenixia AI / LLM / Automation Internship Program**  \n   - **Selection process:** Round\u202f1 practical assessment project followed by a technical review.  \n   - **Focus:** Building real\u2011world end\u2011to\u2011end AI assistants and automated business workflows.  \n\nIf you are interested in any of these programs, please submit your details using the Lead Capture Form on the right side of the portal so we can provide you with further information and next steps."
+        }
+    ],
+    "automation_logs": [
+        {
+            "id": "ddfbbfd2",
+            "timestamp": "2026-12-04 11:20:18",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-E1L7AO]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "da589e81",
+            "timestamp": "2026-12-04 11:06:02",
+            "workflow": "Lead Capture -> AI Qualification & Follow-up Dispatch",
+            "details": "Lead LD-0291F4 (Pranay Suryawanshi) classified as [Standard] priority. Automated response generated.",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "acd6f57c",
+            "timestamp": "2026-12-04 11:05:33",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-Y069U6]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "5f2b2942",
+            "timestamp": "2026-12-04 11:05:29",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-Y069U6]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "4ca370ab",
+            "timestamp": "2026-12-04 11:05:25",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-Y069U6]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "c948174f",
+            "timestamp": "2026-12-04 11:04:39",
+            "workflow": "Lead Capture -> AI Qualification & Follow-up Dispatch",
+            "details": "Lead LD-F02B3A (Pranay Suryawanshi) classified as [Standard] priority. Automated response generated.",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "c3d7f718",
+            "timestamp": "2026-12-04 11:02:12",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-Y069U6]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "3e63a03c",
+            "timestamp": "2026-12-04 11:02:07",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-Y069U6]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "720c8951",
+            "timestamp": "2026-12-04 11:01:47",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-Y069U6]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "575864de",
+            "timestamp": "2026-12-04 10:59:34",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 400 - {'error': {'message': 'failed to template request: failed to render text output: messages must contains a single user message for text classification models', 'type': 'invalid_request_error'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "1f5bf6d1",
+            "timestamp": "2026-12-04 10:57:54",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 400 - {'error': {'message': 'failed to template request: failed to render text output: messages must contains a single user message for text classification models', 'type': 'invalid_request_error'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "ac7e26f2",
+            "timestamp": "2026-12-04 10:56:55",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 400 - {'error': {'message': 'failed to template request: failed to render text output: messages must contains a single user message for text classification models', 'type': 'invalid_request_error'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "09c534db",
+            "timestamp": "2026-12-04 10:56:39",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 400 - {'error': {'message': 'failed to template request: failed to render text output: messages must contains a single user message for text classification models', 'type': 'invalid_request_error'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "8f7e6cdb",
+            "timestamp": "2026-12-03 21:29:54",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-XQ4W1D]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "bd724bad",
+            "timestamp": "2026-12-03 21:28:29",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-XQ4W1D]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "ce7b719f",
+            "timestamp": "2026-12-03 21:28:14",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-XQ4W1D]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "7f9a99fd",
+            "timestamp": "2026-12-03 21:27:59",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Processed inquiry for session [SES-XQ4W1D]",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "f5a29af0",
+            "timestamp": "2026-12-03 21:26:28",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "9a8c2290",
+            "timestamp": "2026-12-03 21:25:34",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "380a68b6",
+            "timestamp": "2026-12-03 21:23:40",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "f82bd53e",
+            "timestamp": "2026-12-03 21:23:30",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "380108e0",
+            "timestamp": "2026-12-03 21:21:18",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "10707fad",
+            "timestamp": "2026-12-03 21:20:24",
+            "workflow": "Lead Capture -> AI Qualification & Follow-up Dispatch",
+            "details": "Lead LD-2A10E0 (Pranay Suryawanshi) classified as [Standard] priority. Automated response generated.",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "29c92919",
+            "timestamp": "2026-12-03 21:19:30",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Error processing chat: Error code: 404 - {'error': {'message': 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+            "status": "FAILED"
+        },
+        {
+            "id": "e4b81c20",
+            "timestamp": "2025-02-18 14:32:11",
+            "workflow": "Lead Capture -> AI Qualification & Email Dispatch",
+            "details": "Lead LD-8A2F1C (Aarav Sharma) classified as [High] priority.",
+            "status": "COMPLETED"
+        },
+        {
+            "id": "a910f3bc",
+            "timestamp": "2025-02-18 14:30:06",
+            "workflow": "AI Chatbot Response Generation",
+            "details": "Generated response for session [SES-K9X2A1]",
+            "status": "COMPLETED"
+        }
+    ]
+}

@@ -59,8 +59,9 @@ Round 1 Selection Assessment**:
 ## 2. Architecture & Technology Stack
 
 -   **Backend Framework:** FastAPI (Python 3.10+)
--   **AI / LLM Engine:** Groq API (`llama-3.1-8b-instant` /
-    `llama3-8b-8192` with automated runtime model resolution)
+-   **AI / LLM Engine:** Groq API (`openai/gpt-oss-120b` /
+    `openai/gpt-oss-20b` with automated runtime model resolution;
+    pin via `GROQ_MODEL` env var — see Deployment note)
 -   **Data Storage:** Local JSON Format (`database.json`)
 -   **Data Validation & Typing:** Pydantic v2 with Email Validation
 -   **Frontend Interface:** Semantic HTML5, Vanilla JavaScript (ES6+),
@@ -267,6 +268,27 @@ Aggregates and delivers live telemetry, lead tables, and audit logs.
 -   `metrics` --- Object containing dashboard metrics.
 -   `leads` --- Array containing captured lead records.
 -   `automation_logs` --- Array containing automation audit records.
+
+#### `GET /health`
+
+Health check + active model inspection (use after deploy to verify fix).
+
+**Response:**
+
+``` json
+{
+  "status": "ok",
+  "groq_configured": true,
+  "model": "openai/gpt-oss-120b"
+}
+```
+
+> **Deployment note (fixes `model_terms_required`):** Groq retired
+> `llama-3.1-8b-instant` / `llama-3.3-70b-versatile` for free/developer
+> tiers on 2026-08-16. This repo now defaults to
+> `openai/gpt-oss-120b`. If your host still reports
+> `canopylabs/orpheus-arabic-saudi`, set `GROQ_MODEL=openai/gpt-oss-120b`
+> in Render/Railway env vars, redeploy, then hit `/health` to confirm.
 
 ------------------------------------------------------------------------
 

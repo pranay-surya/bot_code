@@ -23,61 +23,106 @@ app = FastAPI(
 DB_FILE = "database.json"
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
+# Explicit model override for deployments (Render/Railway/etc).
+# Set GROQ_MODEL=openai/gpt-oss-120b in your host's env vars to pin a model
+# and skip auto-discovery entirely.
+GROQ_MODEL = os.getenv("GROQ_MODEL") or os.getenv("GROQ_CHAT_MODEL")
+
+# Default chat model. Groq shut down llama-3.1-8b-instant and
+# llama-3.3-70b-versatile for free/developer tiers on 2026-08-16
+# (Enterprise committed-spend keys only now). openai/gpt-oss-120b is
+# Groq's recommended production replacement.
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
+
 # Initialize Groq Client
 groq_client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 
+# Allowlist of verified general-purpose chat/completion models, in
+# preference order. Only models in this list may ever be selected.
+# NOTE: llama-3.3-70b-versatile / llama-3.1-8b-instant are kept at the
+# end for Enterprise keys that still have access; on free/developer
+# keys they are no longer returned by the models API, so the
+# gpt-oss models above will be picked instead.
+PREFERRED_CHAT_MODELS = [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "llama-3.3-70b-versatile",
+    "llama-3.1-8b-instant",
+    "llama3-8b-8192",
+    "llama3-70b-8192",
+    "mixtral-8x7b-32768",
+    "gemma2-9b-it",
+]
+
+# Defense-in-depth: never select non-chat models, even if the
+# allowlist above is ever extended. This blocks text-to-speech
+# models such as canopylabs/orpheus-arabic-saudi (which require
+# terms acceptance and cannot handle chat completions), as well
+# as Whisper/audio, guard, embedding and classification models.
+DISALLOWED_MODEL_KEYWORDS = [
+    "guard", "whisper", "embed", "safetensor",
+    "moderation", "vision", "classification",
+    "tts", "speech", "audio", "orpheus", "canopy",
+]
+
+
 def resolve_groq_chat_model(client) -> str:
     """
-    Detects and binds strictly to generative conversational Chat models,
-    filtering out classification/guard/audio/embedding models.
+    Resolves the Groq chat model to use.
+
+    Priority:
+    1. GROQ_MODEL / GROQ_CHAT_MODEL env var (explicit deployment override).
+    2. First model from PREFERRED_CHAT_MODELS that Groq actually
+       returns for this API key.
+    3. DEFAULT_GROQ_MODEL (openai/gpt-oss-120b).
+
+    It NEVER falls back to an arbitrary model from the models list:
+    that fallback previously selected canopylabs/orpheus-arabic-saudi
+    (a text-to-speech model requiring terms acceptance) once the old
+    Llama models were deprecated, causing every chat request to fail
+    with 400 model_terms_required.
     """
+    if GROQ_MODEL:
+        print(f"[CODENIXIA] Using GROQ_MODEL override: {GROQ_MODEL}")
+        return GROQ_MODEL
+
     if not client:
-        return "llama-3.1-8b-instant"
-
-    # Whitelist of verified general-purpose chat/completion models in order of preference
-    preferred_chat_models = [
-        "llama-3.3-70b-versatile",
-        "llama-3.1-8b-instant",
-        "llama3-8b-8192",
-        "llama3-70b-8192",
-        "mixtral-8x7b-32768",
-        "gemma2-9b-it",
-        "qwen-2.5-32b",
-        "deepseek-r1-distill-llama-70b"
-    ]
-
-    # Non-chat keywords to reject
-    disallowed_keywords = [
-        "guard", "whisper", "embed", "safetensor", 
-        "moderation", "vision", "classification"
-    ]
+        return DEFAULT_GROQ_MODEL
 
     try:
         remote_models = [m.id for m in client.models.list().data]
-        
-        # Filter for strictly chat-capable models
+
+        # Filter out non-chat models (defense in depth).
         valid_chat_models = [
             m for m in remote_models
-            if not any(bad_word in m.lower() for bad_word in disallowed_keywords)
+            if not any(bad_word in m.lower() for bad_word in DISALLOWED_MODEL_KEYWORDS)
         ]
-        
+
         print(f"[CODENIXIA] Detected available Chat models: {valid_chat_models}")
 
-        # Pick highest priority match
-        for model_id in preferred_chat_models:
+        # Pick highest-priority allowlisted model that is actually available.
+        for model_id in PREFERRED_CHAT_MODELS:
             if model_id in valid_chat_models:
                 print(f"[CODENIXIA] Successfully bound active Chat model: {model_id}")
                 return model_id
 
-        if valid_chat_models:
-            print(f"[CODENIXIA] Fallback to valid Chat model: {valid_chat_models[0]}")
-            return valid_chat_models[0]
+        # No allowlisted chat model is available for this key. Do NOT
+        # pick valid_chat_models[0] - it may be a TTS/classification
+        # model that cannot serve chat completions. Fall back to the
+        # known-good default and warn loudly so the operator can set
+        # GROQ_MODEL explicitly.
+        print(
+            f"[CODENIXIA] WARNING: none of {PREFERRED_CHAT_MODELS} are "
+            f"available for this API key (saw: {valid_chat_models}). "
+            f"Defaulting to {DEFAULT_GROQ_MODEL}. "
+            f"Set GROQ_MODEL in your deployment env vars to pin a model."
+        )
 
     except Exception as e:
-        print(f"[CODENIXIA] Model listing notice ({e}). Defaulting to llama-3.1-8b-instant.")
+        print(f"[CODENIXIA] Model listing notice ({e}). Defaulting to {DEFAULT_GROQ_MODEL}.")
 
-    return "llama-3.1-8b-instant"
+    return DEFAULT_GROQ_MODEL
 
 
 LLM_MODEL = resolve_groq_chat_model(groq_client)
@@ -351,6 +396,17 @@ async def get_dashboard_data():
         },
         "leads": leads,
         "automation_logs": automation_logs
+    }
+
+
+
+@app.get("/health")
+async def health_check():
+    """Deployment health check: confirms config without calling the LLM."""
+    return {
+        "status": "ok",
+        "groq_configured": bool(groq_client),
+        "model": LLM_MODEL,
     }
 
 

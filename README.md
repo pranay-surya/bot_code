@@ -51,11 +51,7 @@ Round 1 Selection Assessment**:
                                       structured lead management database
                                       with response inspection, and an
                                       automation audit ledger.
-
-  **6. Deployment**                   Fully prepared for single-command
-                                      containerization or cloud platform
-                                      deployment (Render, Railway, or
-                                      AWS).
+ 
   -----------------------------------------------------------------------
 
 ------------------------------------------------------------------------

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codenixia | AI Business Automation Assistant</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-name">CODENIXIA</span>
+                <span class="brand-divider">|</span>
+                <span class="brand-subtitle">AI Business Automation Platform</span>
+            </div>
+            <nav class="nav-links">
+                <button id="tab-client" class="nav-btn active" onclick="switchView('client')">Client Portal</button>
+                <button id="tab-admin" class="nav-btn" onclick="switchView('admin')">Admin Dashboard</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-container">
+
+        <!-- ==================== VIEW 1: CLIENT PORTAL ==================== -->
+        <section id="view-client" class="view-section active">
+            <div class="grid-layout">
+                
+                <!-- MODULE 1: AI Assistant / Chatbot -->
+                <div class="card chat-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">AI Business & Course Assistant</h2>
+                            <p class="card-description">Ask questions about Codenixia programs, curriculum, internship details, or enterprise automation services.</p>
+                        </div>
+                        <span class="status-badge">LLM Active</span>
+                    </div>
+
+                    <div class="quick-prompts">
+                        <span class="prompt-label">Quick Queries:</span>
+                        <button class="chip" onclick="sendQuickPrompt('What courses does Codenixia offer?')">Available Courses</button>
+                        <button class="chip" onclick="sendQuickPrompt('Tell me about the AI Internship program.')">Internship Details</button>
+                        <button class="chip" onclick="sendQuickPrompt('What enterprise automation services do you provide?')">Enterprise Services</button>
+                    </div>
+
+                    <div id="chat-window" class="chat-window">
+                        <div class="message assistant-message">
+                            <div class="message-sender">Codenixia AI</div>
+                            <div class="message-text">Greetings from Codenixia. I am the automated business assistant. How may I assist you with our AI training programs or enterprise automation solutions today?</div>
+                        </div>
+                    </div>
+
+                    <form id="chat-form" class="chat-input-area" onsubmit="handleChatSubmit(event)">
+                        <input 
+                            type="text" 
+                            id="chat-input" 
+                            placeholder="Type your question regarding courses or business automation..." 
+                            required 
+                            autocomplete="off"
+                        >
+                        <button type="submit" id="chat-submit-btn" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- MODULE 2: Lead Capture System -->
+                <div class="card form-card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Program & Consultation Inquiry</h2>
+                            <p class="card-description">Submit your details to trigger our automated onboarding and qualification workflow.</p>
+                        </div>
+                    </div>
+
+                    <form id="lead-form" class="lead-form" onsubmit="handleLeadSubmit(event)">
+                        <div class="form-group">
+                            <label for="full_name">Full Name</label>
+                            <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="name@company.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interest">Area of Interest</label>
+                            <select id="interest" name="interest" required>
+                                <option value="" disabled selected>Select a program or service</option>
+                                <option value="AI & LLM Engineering Program">AI & LLM Engineering Program (12 Weeks)</option>
+                                <option value="Business Workflow Automation Mastery">Business Workflow Automation Mastery (8 Weeks)</option>
+                                <option value="Codenixia AI Internship Program">Codenixia AI / LLM Internship Program</option>
+                                <option value="Enterprise Automation Consulting">Enterprise AI & Automation Consulting</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Background & Specific Requirements</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Describe your current technical background, learning goals, or business automation requirements..." required></textarea>
+                        </div>
+
+                        <button type="submit" id="lead-submit-btn" class="btn-primary btn-full">Submit & Run Automation</button>
+                    </form>
+
+                    <!-- Automated Workflow Confirmation Box -->
+                    <div id="automation-result-box" class="automation-result hidden">
+                        <div class="result-header">
+                            <span class="result-title">Automation Workflow Executed</span>
+                            <span id="result-priority" class="badge"></span>
+                        </div>
+                        <p class="result-subtext">Your inquiry has been stored in the JSON database and the AI engine has generated the following personalized dispatch:</p>
+                        <pre id="result-email" class="email-preview"></pre>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ADMIN DASHBOARD ==================== -->
+        <section id="view-admin" class="view-section">
+            
+            <div class="admin-header">
+                <div>
+                    <h2 class="section-heading">Operations & Automation Dashboard</h2>
+                    <p class="section-subheading">Real-time monitoring of captured leads, AI qualification status, and executed automation workflows.</p>
+                </div>
+                <button class="btn-secondary" onclick="loadAdminDashboard()">Refresh Data</button>
+            </div>
+
+            <!-- KPI Metrics Row -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Total Captured Leads</span>
+                    <span id="metric-leads" class="metric-value">0</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">High Priority Leads</span>
+                    <span id="metric-priority" class="metric-value">0</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Automated Workflows Executed</span>
+                    <span id="metric-automations" class="metric-value">0</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">AI Chat Interactions</span>
+                    <span id="metric-chats" class="metric-value">0</span>
+                </div>
+            </div>
+
+            <!-- Captured Leads Table -->
+            <div class="card admin-table-card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Captured Leads & AI Qualification Database</h3>
+                        <p class="card-description">Stored in local JSON format. Click 'Inspect Response' to view the automated email generated by the LLM.</p>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Lead ID</th>
+                                <th>Timestamp</th>
+                                <th>Full Name</th>
+                                <th>Contact Details</th>
+                                <th>Program / Service Interest</th>
+                                <th>AI Priority</th>
+                                <th>Workflow Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-table-body">
+                            <tr>
+                                <td colspan="7" class="empty-state">No leads recorded yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Automation Workflow Audit Logs -->
+            <div class="card admin-table-card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Automation Workflow Audit Logs</h3>
+                        <p class="card-description">System-level execution history for lead processing and chatbot response generation.</p>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Event ID</th>
+                                <th>Timestamp</th>
+                                <th>Workflow Name</th>
+                                <th>Execution Details</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-table-body">
+                            <tr>
+                                <td colspan="5" class="empty-state">No workflow executions recorded yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Modal for Viewing Automated Email Dispatch -->
+    <div id="email-modal" class="modal-overlay hidden" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title">Automated AI Follow-Up Dispatch</h3>
+                <button class="btn-close" onclick="closeModal()">Close</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-meta">
+                    <p><strong>Recipient:</strong> <span id="modal-recipient"></span></p>
+                    <p><strong>Interest:</strong> <span id="modal-interest"></span></p>
+                    <p><strong>Assigned Priority:</strong> <span id="modal-priority"></span></p>
+                </div>
+                <label class="modal-label">Generated Email Content:</label>
+                <pre id="modal-email-body" class="email-preview"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
